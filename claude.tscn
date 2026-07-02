@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dlxkrkrj4ylvx"]
+
+[ext_resource type="Texture2D" uid="uid://4fgj0wq85i45" path="res://image/ClaudeStay-ezgif.com-gif-to-sprite-converter.png" id="1_adu3y"]
+[ext_resource type="Texture2D" uid="uid://dmgtv6i4juthn" path="res://image/ClaudeWalk-ezgif.com-gif-to-sprite-converter.png" id="2_k32o1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k32o1"]
+atlas = ExtResource("1_adu3y")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_co14d"]
+atlas = ExtResource("1_adu3y")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3fady"]
+atlas = ExtResource("2_k32o1")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdlu6"]
+atlas = ExtResource("2_k32o1")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k32o1"]
+animations = [{
+"frames": [{
+"duration": 8.0,
+"texture": SubResource("AtlasTexture_k32o1")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_co14d")
+}],
+"loop": 1,
+"name": &"stay",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3fady")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdlu6")
+}],
+"loop": 1,
+"name": &"wolk",
+"speed": 4.0
+}]
+
+[node name="Claude" type="CharacterBody2D" unique_id=557102743]
+
+[node name="ClaudeStay" type="AnimatedSprite2D" parent="." unique_id=373778051]
+sprite_frames = SubResource("SpriteFrames_k32o1")
+animation = &"wolk"
+autoplay = "wolk"
